@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Get Recommendations - Restaurant Recommendation System{% endblock %}
+{% block body_class %}page-search{% endblock %}
+
+{% block content %}
+<section class="recommend-header">
+    <div class="container recommend-header-inner">
+        <p class="recommend-kicker">Smart Recommendation Workspace</p>
+        <h1 class="recommend-title">Find restaurants with the same flavor profile</h1>
+        <p class="recommend-subtitle">
+            Search any restaurant from the Bangalore dataset and instantly discover top similar places based on cuisine overlap and ranking signals.
+        </p>
+    </div>
+</section>
+
+<section class="recommend-main">
+    <div class="container recommend-grid">
+        <article class="recommend-form-card">
+            <p class="recommend-card-kicker">Search Form</p>
+            <h2 class="recommend-card-title">Choose your starting restaurant</h2>
+
+            <form id="recommendation-form" class="recommend-form" action="{{ url_for('keywords') }}" method="get" novalidate>
+                <label class="recommend-label" for="restaurant_name">Restaurant Name</label>
+                <div class="search-input-wrap">
+                    <input
+                        type="text"
+                        id="restaurant_name"
+                        name="restaurant_name"
+                        class="recommend-input search-input"
+                        placeholder="Try Jalsa, Biergarten, Meghana Foods..."
+                        value="{{ restaurant_name or '' }}"
+                        autocomplete="off"
+                        data-autocomplete-endpoint="{{ url_for('search') }}"
+                    >
+                    <div class="autocomplete-dropdown" id="autocomplete" role="listbox" hidden></div>
+                </div>
+
+                {% if error %}
+                <div class="error-box" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <button class="recommend-button" type="submit">
+                    <span class="btn-label">Show Recommendations</span>
+                </button>
+            </form>
+
+            <div class="recommend-examples">
+                <p class="recommend-examples-label">Popular searches</p>
+                <div class="chip-row">
+                    <button class="chip" type="button" data-suggestion="Jalsa">Jalsa</button>
+                    <button class="chip" type="button" data-suggestion="Cinnamon">Cinnamon</button>
+                    <button class="chip" type="button" data-suggestion="Biergarten">Biergarten</button>
+                    <button class="chip" type="button" data-suggestion="The Pallet">The Pallet</button>
+                    <button class="chip" type="button" data-suggestion="Delhi Highway">Delhi Highway</button>
+                    <button class="chip" type="button" data-suggestion="Meghana Foods">Meghana Foods</button>
+                </div>
+            </div>
+        </article>
+
+        <aside class="recommend-info-panel">
+            <article class="recommend-info-card">
+                <h3>Model Intelligence</h3>
+                <p>TF-IDF cuisine vectors and cosine similarity are used to identify restaurants with comparable taste patterns.</p>
+            </article>
+            <article class="recommend-info-card">
+                <h3>Ranking Quality</h3>
+                <p>Results are organized to help you compare high-confidence matches quickly, with rating and cost visibility.</p>
+            </article>
+            <article class="recommend-info-card">
+                <h3>Fast Exploration</h3>
+                <p>Autocomplete and curated examples shorten search time and help users discover options in a few clicks.</p>
+            </article>
+        </aside>
+    </div>
+</section>
+{% endblock %}

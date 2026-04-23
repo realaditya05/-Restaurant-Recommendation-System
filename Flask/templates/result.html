@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations for {{ restaurant_name }} - Restaurant Recommendation System{% endblock %}
+{% block body_class %}page-results{% endblock %}
+
+{% block content %}
+{% set top_pick = recommendation[0] %}
+<section class="results-hero">
+    <div class="container">
+        <a href="{{ url_for('extractor') }}" class="back-link">Back to search</a>
+
+        <div class="results-hero-card">
+            <div class="results-copy">
+                <p class="section-kicker">Recommended restaurants</p>
+                <h1 class="display-title display-title-small">Matches for "{{ restaurant_name }}"</h1>
+                <p class="section-summary light-copy">
+                    These restaurants were selected from the dataset because their cuisine profile is close to your chosen restaurant.
+                </p>
+            </div>
+        </div>
+
+        <div class="results-summary-row">
+            <div class="summary-pill">
+                <strong>{{ recommendation|length }}</strong>
+                <span>results</span>
+            </div>
+            <div class="summary-pill">
+                <strong>{{ "%.2f"|format(top_pick['Mean Rating']|float) }}</strong>
+                <span>top rating</span>
+            </div>
+            <div class="summary-pill">
+                <strong>{% if top_pick.cost < 1 %}Rs. {{ (top_pick.cost * 1000)|int }}{% else %}Rs. {{ top_pick.cost }}k{% endif %}</strong>
+                <span>top result cost</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="results-section">
+    <div class="container">
+        <div class="results-card">
+            <div class="results-card-head">
+                <h2 class="section-title">Recommendation table</h2>
+                <p class="results-card-copy">Sort the table by rating or cost to compare the options quickly.</p>
+            </div>
+
+            <div class="table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Restaurant</th>
+                            <th>Cuisines</th>
+                            <th aria-sort="none">
+                                <button class="sort-button" type="button" data-sort-key="rating" data-sort-type="number">
+                                    Rating
+                                </button>
+                            </th>
+                            <th aria-sort="none">
+                                <button class="sort-button" type="button" data-sort-key="cost" data-sort-type="number">
+                                    Cost for Two
+                                </button>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-table-body">
+                        {% for r in recommendation %}
+                        <tr data-rank="{{ loop.index }}" data-rating="{{ "%.4f"|format(r['Mean Rating']|float) }}" data-cost="{{ r.cost|float }}">
+                            <td><span class="rank-badge">{{ loop.index }}</span></td>
+                            <td class="restaurant-name">{{ r.Restaurant }}</td>
+                            <td>
+                                <div class="tag-row">
+                                    {% for c in r.cuisines.split(',') %}
+                                    <span class="tag">{{ c.strip() }}</span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td><span class="rating-pill">{{ "%.2f"|format(r['Mean Rating']|float) }}</span></td>
+                            <td>
+                                <span class="cost-pill">
+                                    {% if r.cost < 1 %}
+                                    Rs. {{ (r.cost * 1000)|int }}
+                                    {% else %}
+                                    Rs. {{ r.cost }}k
+                                    {% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="results-footer">
+            <a href="{{ url_for('extractor') }}" class="button-primary">Search Another Restaurant</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

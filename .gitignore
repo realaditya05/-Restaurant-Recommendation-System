@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+*.egg-info/
+
+# Models (optional)
+*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+
+# Dataset (only if large)
+Dataset/

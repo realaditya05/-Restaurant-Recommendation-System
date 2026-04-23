@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Recommendation System{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<div class="page-overlay" aria-hidden="true"></div>
+<div class="hero-container">
+    <section class="home-hero">
+        <div class="container hero-shell">
+            <div class="hero-copy">
+                <p class="section-kicker">AI-POWERED DINING DISCOVERY</p>
+                <h1 class="display-title">
+                    <span class="display-line">Find Your</span>
+                    <span class="display-line display-accent">Perfect</span>
+                    <span class="display-line">Restaurant</span>
+                </h1>
+                <p class="section-summary light-copy">
+                    In this age of information overload, people use a variety of strategies to make choices about where to dine.
+                    Our AI-powered recommender system analyzes cuisines, ratings, and reviews to find restaurants perfectly
+                    matched to your taste - sorted from highest rated.
+                </p>
+
+                <div class="button-row">
+                    <a href="{{ url_for('extractor') }}" class="button-primary">Search Now</a>
+                    <a href="#features" class="button-secondary">Explore Features</a>
+                </div>
+
+                <div class="hero-chip-row">
+                    <span class="hero-chip">Indian cuisine</span>
+                    <span class="hero-chip">Curated matches</span>
+                    <span class="hero-chip">Top rated results</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section" id="features">
+        <div class="container">
+            <div class="section-heading section-heading-center">
+                <p class="section-kicker">Our best ingredients</p>
+                <h2 class="section-title">A restaurant-style layout with useful recommendation features.</h2>
+                <p class="section-summary section-summary-center">
+                    The look follows your reference while still keeping the real recommendation flow of the Flask app.
+                </p>
+            </div>
+
+            <div class="feature-panel-grid">
+                <article class="feature-panel">
+                    <div class="feature-icon">01</div>
+                    <h3>Indian dining theme</h3>
+                    <p>Teal backgrounds, warm orange highlights, serif headings, and food imagery create the same visual direction as the reference.</p>
+                    <a href="{{ url_for('home') }}">Landing view</a>
+                </article>
+                <article class="feature-panel">
+                    <div class="feature-icon">02</div>
+                    <h3>Fast food search</h3>
+                    <p>Autocomplete makes it easier to find restaurant names from the Bangalore dataset before requesting recommendations.</p>
+                    <a href="{{ url_for('extractor') }}">Start search</a>
+                </article>
+                <article class="feature-panel">
+                    <div class="feature-icon">03</div>
+                    <h3>Curated results</h3>
+                    <p>Recommendations still come from TF-IDF and cosine similarity, sorted so the stronger restaurant options show up first.</p>
+                    <a href="{{ url_for('extractor') }}">View recommendations</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase-band">
+        <div class="container showcase-shell">
+            <div class="showcase-columns">
+                <article class="showcase-card">
+                    <div class="showcase-mark">A</div>
+                    <h3>Food quality feeling</h3>
+                    <p>The hero and mid-page imagery give the app the same polished restaurant-poster feel as your screenshot.</p>
+                </article>
+                <article class="showcase-card">
+                    <div class="showcase-mark">B</div>
+                    <h3>Created for real use</h3>
+                    <p>This is not just a static design. The landing page connects directly to the recommendation search and results pages.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="container story-split">
+            <div class="paint-card">
+                <p class="paint-card-label">Authentic Indian Flavors</p>
+                <div class="food-box">
+                    <img src="{{ url_for('static', filename='images/food1.png') }}" alt="Authentic Indian Thali" class="paint-image">
+                </div>
+            </div>
+
+            <div class="story-card">
+                <p class="section-kicker">Lets eat with your favorite place</p>
+                <h2 class="section-title">Search one restaurant and let the app suggest your next meal.</h2>
+                <p class="section-summary light-copy">
+                    The recommendation engine compares cuisine combinations and returns the closest restaurants in a style that feels more like a restaurant site than a plain dashboard.
+                </p>
+                <a href="{{ url_for('extractor') }}" class="button-primary">Open Recommendation Search</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
